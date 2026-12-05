@@ -46,7 +46,8 @@ p.note{color:var(--muted);font-size:.9em}
 .body-wrap{display:flex;gap:16px;flex-wrap:wrap}
 .body-stage{position:relative;width:min(340px,100%);margin:0 auto;aspect-ratio:3/4.6;background:var(--surface2);border:1px solid var(--line);border-radius:16px;overflow:hidden;flex:0 1 340px}
 .body-stage svg{position:absolute;inset:0;width:100%;height:100%}
-.marker{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid var(--surface);background:var(--accent);color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:2}
+.marker{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;min-height:28px;border-radius:50%;border:2px solid var(--surface);background:var(--accent);color:#fff;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:2}
+.marker.sm{width:22px;height:22px;min-height:22px;font-size:12px}
 .marker.sel{background:#e11d48;outline:3px solid rgba(225,29,72,.35)}
 .side{flex:1 1 280px;min-width:min(300px,100%)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
@@ -142,38 +143,45 @@ details p,details li{font-size:.96em}
 <div class="body-stage" id="bodyStage" aria-label="体のイラスト">
 <!-- 前面：服を着たマネキン図（胸・陰部は衣服で覆われています） -->
 <svg id="figFront" viewBox="0 0 300 460" aria-hidden="true">
-<circle cx="150" cy="34" r="26" fill="#f2c9a4" stroke="#b98a5e" stroke-width="2"/>
-<rect x="138" y="56" width="24" height="16" fill="#f2c9a4"/>
-<path d="M110 78 Q150 62 190 78 L196 150 Q150 162 104 150 Z" fill="#3f7fbf"/>
-<rect x="104" y="148" width="92" height="52" fill="#3f7fbf"/>
-<path d="M104 152 L196 152 L192 218 L108 218 Z" fill="#44546a"/>
-<path d="M112 80 L88 128 L76 196 L94 200 L106 140 Z" fill="#f2c9a4" stroke="#d9ab7d"/>
-<path d="M188 80 L212 128 L224 196 L206 200 L194 140 Z" fill="#f2c9a4" stroke="#d9ab7d"/>
-<path d="M110 80 L92 118 L104 128 L116 96 Z" fill="#3f7fbf"/>
-<path d="M190 80 L208 118 L196 128 L184 96 Z" fill="#3f7fbf"/>
-<path d="M112 218 L138 218 L136 330 L140 420 L118 420 L108 330 Z" fill="#44546a"/>
-<path d="M162 218 L188 218 L192 330 L182 420 L160 420 L164 330 Z" fill="#44546a"/>
-<ellipse cx="122" cy="432" rx="16" ry="7" fill="#333"/>
-<ellipse cx="178" cy="432" rx="16" ry="7" fill="#333"/>
-<circle cx="72" cy="208" r="10" fill="#f2c9a4"/><circle cx="228" cy="208" r="10" fill="#f2c9a4"/>
+<circle cx="113" cy="52" r="7" fill="#f2c9a4" stroke="#b98a5e" stroke-width="1.5"/>
+<circle cx="187" cy="52" r="7" fill="#f2c9a4" stroke="#b98a5e" stroke-width="1.5"/>
+<circle cx="150" cy="50" r="38" fill="#f2c9a4" stroke="#b98a5e" stroke-width="2"/>
+<rect x="140" y="84" width="20" height="22" fill="#f2c9a4"/>
+<path d="M106 110 Q150 98 194 110 L200 214 Q150 226 100 214 Z" fill="#3f7fbf"/>
+<line x1="104" y1="116" x2="88" y2="152" stroke="#3f7fbf" stroke-width="27" stroke-linecap="round"/>
+<line x1="196" y1="116" x2="212" y2="152" stroke="#3f7fbf" stroke-width="27" stroke-linecap="round"/>
+<polyline points="90,148 74,190 68,236" fill="none" stroke="#f2c9a4" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="210,148 226,190 232,236" fill="none" stroke="#f2c9a4" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="67" cy="247" r="11" fill="#f2c9a4" stroke="#d9ab7d"/>
+<circle cx="233" cy="247" r="11" fill="#f2c9a4" stroke="#d9ab7d"/>
+<path d="M102 212 L198 212 L194 338 L188 424 L164 424 L157 344 L150 268 L143 344 L136 424 L112 424 L106 338 Z" fill="#44546a"/>
+<ellipse cx="124" cy="436" rx="18" ry="8" fill="#333"/>
+<ellipse cx="176" cy="436" rx="18" ry="8" fill="#333"/>
 </svg>
-<!-- 背面 -->
+<!-- 背面：セミロングの髪（頭頂部まで滑らかに覆う）とかかと・足裏のある靴を描いた後ろ姿 -->
 <svg id="figBack" viewBox="0 0 300 460" aria-hidden="true" class="hidden">
-<circle cx="150" cy="34" r="26" fill="#e8b98d" stroke="#b98a5e" stroke-width="2"/>
-<path d="M124 30 Q150 2 176 30 L176 44 Q150 32 124 44 Z" fill="#5b4632"/>
-<rect x="138" y="56" width="24" height="16" fill="#e8b98d"/>
-<path d="M110 78 Q150 62 190 78 L196 150 Q150 162 104 150 Z" fill="#4a7a5c"/>
-<rect x="104" y="148" width="92" height="52" fill="#4a7a5c"/>
-<path d="M104 152 L196 152 L192 218 L108 218 Z" fill="#44546a"/>
-<path d="M112 80 L88 128 L76 196 L94 200 L106 140 Z" fill="#e8b98d" stroke="#d9ab7d"/>
-<path d="M188 80 L212 128 L224 196 L206 200 L194 140 Z" fill="#e8b98d" stroke="#d9ab7d"/>
-<path d="M110 80 L92 118 L104 128 L116 96 Z" fill="#4a7a5c"/>
-<path d="M190 80 L208 118 L196 128 L184 96 Z" fill="#4a7a5c"/>
-<path d="M112 218 L138 218 L136 330 L140 420 L118 420 L108 330 Z" fill="#44546a"/>
-<path d="M162 218 L188 218 L192 330 L182 420 L160 420 L164 330 Z" fill="#44546a"/>
-<ellipse cx="122" cy="432" rx="16" ry="7" fill="#333"/>
-<ellipse cx="178" cy="432" rx="16" ry="7" fill="#333"/>
-<circle cx="72" cy="208" r="10" fill="#e8b98d"/><circle cx="228" cy="208" r="10" fill="#e8b98d"/>
+<circle cx="150" cy="50" r="38" fill="#e8b98d" stroke="#b98a5e" stroke-width="2"/>
+<rect x="140" y="84" width="20" height="22" fill="#e8b98d"/>
+<path d="M106 110 Q150 98 194 110 L200 214 Q150 226 100 214 Z" fill="#4a7a5c"/>
+<line x1="104" y1="116" x2="88" y2="152" stroke="#4a7a5c" stroke-width="27" stroke-linecap="round"/>
+<line x1="196" y1="116" x2="212" y2="152" stroke="#4a7a5c" stroke-width="27" stroke-linecap="round"/>
+<polyline points="90,148 74,190 68,236" fill="none" stroke="#e8b98d" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="210,148 226,190 232,236" fill="none" stroke="#e8b98d" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="67" cy="247" r="11" fill="#e8b98d" stroke="#d9ab7d"/>
+<circle cx="233" cy="247" r="11" fill="#e8b98d" stroke="#d9ab7d"/>
+<path d="M102 212 L198 212 L194 338 L188 402 L164 402 L157 344 L150 268 L143 344 L136 402 L112 402 L106 338 Z" fill="#44546a"/>
+<rect x="116" y="400" width="17" height="24" rx="5" fill="#e8b98d" stroke="#d9ab7d" stroke-width="1"/>
+<rect x="167" y="400" width="17" height="24" rx="5" fill="#e8b98d" stroke="#d9ab7d" stroke-width="1"/>
+<path d="M105 420 L143 420 L145 437 Q124 444 103 437 Z" fill="#3d3d3d" stroke="#232323" stroke-width="1.5"/>
+<path d="M157 420 L195 420 L197 437 Q176 444 155 437 Z" fill="#3d3d3d" stroke="#232323" stroke-width="1.5"/>
+<ellipse cx="124" cy="442" rx="21" ry="7" fill="#1b1b1b"/>
+<ellipse cx="176" cy="442" rx="21" ry="7" fill="#1b1b1b"/>
+<rect x="117" y="445" width="14" height="8" rx="2" fill="#101010"/>
+<rect x="169" y="445" width="14" height="8" rx="2" fill="#101010"/>
+<path d="M150 9 C121 9 108 29 108 56 C108 76 105 94 103 110 C102 119 106 124 113 123 C126 121 138 119 150 119 C162 119 174 121 187 123 C194 124 198 119 197 110 C195 94 192 76 192 56 C192 29 179 9 150 9 Z" fill="#5b4632" stroke="#483723" stroke-width="1.5"/>
+<path d="M124 24 C132 15 143 11 154 12" fill="none" stroke="#7d6449" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<path d="M116 58 C115 78 113 96 111 110" fill="none" stroke="#4a3826" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<path d="M184 58 C185 78 187 96 189 110" fill="none" stroke="#4a3826" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
 </svg>
 <div id="markers"></div>
 </div>
@@ -315,69 +323,73 @@ var MUSCLE=["痛み","こり","張り","重だるい","しびれ","つる（け�
 var SKIN=["かゆみ","発疹","赤み","むくみ","痛み","乾燥","変色"];
 var PARTS=[
 // 前面 37
-{id:"head_f",view:"front",label:"頭部",x:42,y:4,s:["頭痛","めまい","ふらつき","重い感じ","熱っぽい","ぼんやりする"]},
-{id:"eyes",view:"front",label:"目",x:50,y:10.5,s:["かゆみ","充血","痛み","かすむ","乾燥","まぶしい","ゴロゴロする"]},
-{id:"ear_r",view:"front",label:"右耳",x:28,y:11,s:["耳鳴り","痛み","聞こえにくい","かゆみ","詰まった感じ"]},
-{id:"ear_l",view:"front",label:"左耳",x:74,y:10,s:["耳鳴り","痛み","聞こえにくい","かゆみ","詰まった感じ"]},
-{id:"nose",view:"front",label:"鼻",x:62,y:14.5,s:["鼻水","鼻づまり","くしゃみ","鼻血","においが分からない","痛み"]},
-{id:"mouth",view:"front",label:"口・あご",x:50,y:17.5,s:["口内炎","乾燥","味が分からない","痛み","出血","あごがだるい"]},
-{id:"neck_f",view:"front",label:"首・のど",x:64,y:21.5,s:["痛み","こり","のどの痛み","声がかれる","飲み込みにくい","しこり"]},
-{id:"sh_r",view:"front",label:"右肩",x:31,y:26,s:JOINT},
-{id:"sh_l",view:"front",label:"左肩",x:69,y:26,s:JOINT},
-{id:"ua_r",view:"front",label:"右上腕",x:25,y:33,s:MUSCLE},
-{id:"ua_l",view:"front",label:"左上腕",x:75,y:33,s:MUSCLE},
-{id:"el_r",view:"front",label:"右肘",x:21,y:41,s:JOINT},
-{id:"el_l",view:"front",label:"左肘",x:79,y:41,s:JOINT},
-{id:"fa_r",view:"front",label:"右前腕",x:19,y:49,s:MUSCLE},
-{id:"fa_l",view:"front",label:"左前腕",x:81,y:49,s:MUSCLE},
-{id:"wr_r",view:"front",label:"右手首",x:18,y:56,s:JOINT},
-{id:"wr_l",view:"front",label:"左手首",x:82,y:56,s:JOINT},
-{id:"hand_r",view:"front",label:"右手・指",x:17,y:63,s:JOINT.concat(["冷え","色が変わる"])},
-{id:"hand_l",view:"front",label:"左手・指",x:83,y:63,s:JOINT.concat(["冷え","色が変わる"])},
+{id:"head_f",view:"front",label:"頭部",x:50,y:4,sm:1,s:["頭痛","めまい","ふらつき","重い感じ","熱っぽい","ぼんやりする"]},
+{id:"eyes",view:"front",label:"目",x:50,y:9,sm:1,s:["かゆみ","充血","痛み","かすむ","乾燥","まぶしい","ゴロゴロする"]},
+{id:"ear_r",view:"front",label:"右耳",x:38,y:11,sm:1,s:["耳鳴り","痛み","聞こえにくい","かゆみ","詰まった感じ"]},
+{id:"ear_l",view:"front",label:"左耳",x:62,y:11,sm:1,s:["耳鳴り","痛み","聞こえにくい","かゆみ","詰まった感じ"]},
+{id:"nose",view:"front",label:"鼻",x:50,y:13,sm:1,s:["鼻水","鼻づまり","くしゃみ","鼻血","においが分からない","痛み"]},
+{id:"mouth",view:"front",label:"口・あご",x:50,y:16,sm:1,s:["口内炎","乾燥","味が分からない","痛み","出血","あごがだるい"]},
+{id:"neck_f",view:"front",label:"首・のど",x:50,y:21,s:["痛み","こり","のどの痛み","声がかれる","飲み込みにくい","しこり"]},
+{id:"sh_r",view:"front",label:"右肩",x:35,y:25,s:JOINT},
+{id:"sh_l",view:"front",label:"左肩",x:65,y:25,s:JOINT},
+{id:"ua_r",view:"front",label:"右上腕",x:29,y:33,s:MUSCLE},
+{id:"ua_l",view:"front",label:"左上腕",x:71,y:33,s:MUSCLE},
+{id:"el_r",view:"front",label:"右肘",x:25,y:41,s:JOINT},
+{id:"el_l",view:"front",label:"左肘",x:75,y:41,s:JOINT},
+{id:"fa_r",view:"front",label:"右前腕",x:24,y:46,s:MUSCLE},
+{id:"fa_l",view:"front",label:"左前腕",x:76,y:46,s:MUSCLE},
+{id:"wr_r",view:"front",label:"右手首",x:23,y:51,sm:1,s:JOINT},
+{id:"wr_l",view:"front",label:"左手首",x:77,y:51,sm:1,s:JOINT},
+{id:"hand_r",view:"front",label:"右手・指",x:22,y:55,sm:1,s:JOINT.concat(["冷え","色が変わる"])},
+{id:"hand_l",view:"front",label:"左手・指",x:78,y:55,sm:1,s:JOINT.concat(["冷え","色が変わる"])},
 {id:"chest",view:"front",label:"胸部",x:50,y:31,s:["胸の痛み","動悸","息苦しさ","咳","圧迫感","皮疹"]},
-{id:"uabd",view:"front",label:"上腹部（みぞおち）",x:50,y:41,s:["胃の痛み","吐き気","胸やけ","食欲不振","張り"]},
-{id:"flank_r_f",view:"front",label:"右脇腹",x:35,y:45,s:["痛み","たたくと痛い","張り","重だるい"]},
-{id:"flank_l_f",view:"front",label:"左脇腹",x:65,y:45,s:["痛み","たたくと痛い","張り","重だるい"]},
-{id:"labd",view:"front",label:"下腹部",x:50,y:48,s:["下腹部の痛み","張り","下痢","便秘","違和感"]},
-{id:"genital",view:"front",label:"陰部",x:50,y:56,s:["排尿時の痛み","頻尿","残尿感","かゆみ","出血","腫れ","おりものの変化"]},
-{id:"waist_r_f",view:"front",label:"右腰（前）",x:33,y:52,s:JOINT},
-{id:"waist_l_f",view:"front",label:"左腰（前）",x:67,y:52,s:JOINT},
-{id:"th_r",view:"front",label:"右太もも",x:41,y:63,s:MUSCLE},
-{id:"th_l",view:"front",label:"左太もも",x:59,y:63,s:MUSCLE},
-{id:"knee_r",view:"front",label:"右膝",x:41,y:73,s:JOINT},
-{id:"knee_l",view:"front",label:"左膝",x:59,y:73,s:JOINT},
-{id:"shin_r",view:"front",label:"右すね",x:41,y:82,s:MUSCLE.concat(["むくみ"])},
-{id:"shin_l",view:"front",label:"左すね",x:59,y:82,s:MUSCLE.concat(["むくみ"])},
+{id:"uabd",view:"front",label:"上腹部（みぞおち）",x:50,y:42,s:["胃の痛み","吐き気","胸やけ","食欲不振","張り"]},
+{id:"flank_r_f",view:"front",label:"右脇腹",x:36,y:43,s:["痛み","たたくと痛い","張り","重だるい"]},
+{id:"flank_l_f",view:"front",label:"左脇腹",x:64,y:43,s:["痛み","たたくと痛い","張り","重だるい"]},
+{id:"labd",view:"front",label:"下腹部",x:50,y:49,s:["下腹部の痛み","張り","下痢","便秘","違和感"]},
+{id:"genital",view:"front",label:"陰部",x:50,y:55,s:["排尿時の痛み","頻尿","残尿感","かゆみ","出血","腫れ","おりものの変化"]},
+{id:"waist_r_f",view:"front",label:"右腰（前）",x:42,y:53,s:JOINT},
+{id:"waist_l_f",view:"front",label:"左腰（前）",x:58,y:53,s:JOINT},
+{id:"th_r",view:"front",label:"右太もも",x:42,y:65,s:MUSCLE},
+{id:"th_l",view:"front",label:"左太もも",x:58,y:65,s:MUSCLE},
+{id:"knee_r",view:"front",label:"右膝",x:42,y:75,s:JOINT},
+{id:"knee_l",view:"front",label:"左膝",x:58,y:75,s:JOINT},
+{id:"shin_r",view:"front",label:"右すね",x:42,y:83,s:MUSCLE.concat(["むくみ"])},
+{id:"shin_l",view:"front",label:"左すね",x:58,y:83,s:MUSCLE.concat(["むくみ"])},
 {id:"ank_r",view:"front",label:"右足首",x:41,y:89,s:JOINT.concat(["むくみ"])},
 {id:"ank_l",view:"front",label:"左足首",x:59,y:89,s:JOINT.concat(["むくみ"])},
-{id:"foot_r",view:"front",label:"右足・足指",x:41,y:96.5,s:JOINT.concat(["冷え","色が変わる"])},
-{id:"foot_l",view:"front",label:"左足・足指",x:59,y:96.5,s:JOINT.concat(["冷え","色が変わる"])},
+{id:"foot_r",view:"front",label:"右足・足指",x:41,y:95,s:JOINT.concat(["冷え","色が変わる"])},
+{id:"foot_l",view:"front",label:"左足・足指",x:59,y:95,s:JOINT.concat(["冷え","色が変わる"])},
 // 背面 25
-{id:"head_b",view:"back",label:"後頭部",x:50,y:7,s:["頭痛","重い感じ","痛み","熱っぽい"]},
+{id:"head_b",view:"back",label:"後頭部",x:50,y:11,s:["頭痛","重い感じ","痛み","熱っぽい"]},
 {id:"neck_b",view:"back",label:"首の後ろ",x:50,y:21,s:["痛み","こり","張り","動かしにくい"]},
-{id:"sh_r_b",view:"back",label:"右肩（後ろ）",x:31,y:26,s:JOINT},
-{id:"sh_l_b",view:"back",label:"左肩（後ろ）",x:69,y:26,s:JOINT},
-{id:"ua_r_b",view:"back",label:"右上腕（後ろ）",x:25,y:33,s:MUSCLE},
-{id:"ua_l_b",view:"back",label:"左上腕（後ろ）",x:75,y:33,s:MUSCLE},
-{id:"el_r_b",view:"back",label:"右肘（後ろ）",x:21,y:41,s:JOINT},
-{id:"el_l_b",view:"back",label:"左肘（後ろ）",x:79,y:41,s:JOINT},
-{id:"wr_r_b",view:"back",label:"右手首（後ろ）",x:18,y:56,s:JOINT},
-{id:"wr_l_b",view:"back",label:"左手首（後ろ）",x:82,y:56,s:JOINT},
-{id:"hand_r_b",view:"back",label:"右手の甲",x:17,y:63,s:SKIN.concat(["しびれ"])},
-{id:"hand_l_b",view:"back",label:"左手の甲",x:83,y:63,s:SKIN.concat(["しびれ"])},
-{id:"back_u",view:"back",label:"背中（上部）",x:50,y:31,s:MUSCLE},
-{id:"back_l",view:"back",label:"背中（下部）",x:50,y:42,s:MUSCLE},
-{id:"flank_r_b",view:"back",label:"右脇腹（後ろ）",x:35,y:45,s:["痛み","たたくと痛い","張り","重だるい","血尿に気づいた"]},
-{id:"flank_l_b",view:"back",label:"左脇腹（後ろ）",x:65,y:45,s:["痛み","たたくと痛い","張り","重だるい","血尿に気づいた"]},
-{id:"waist_b",view:"back",label:"腰",x:50,y:51,s:["痛み","こり","重だるい","しびれ","動かしにくい"]},
-{id:"but_r",view:"back",label:"右のお尻",x:41,y:57,s:MUSCLE},
-{id:"but_l",view:"back",label:"左のお尻",x:59,y:57,s:MUSCLE},
-{id:"th_r_b",view:"back",label:"右太もも裏",x:41,y:65,s:MUSCLE},
-{id:"th_l_b",view:"back",label:"左太もも裏",x:59,y:65,s:MUSCLE},
-{id:"knee_r_b",view:"back",label:"右膝裏",x:41,y:74,s:JOINT},
-{id:"knee_l_b",view:"back",label:"左膝裏",x:59,y:74,s:JOINT},
-{id:"calf_r",view:"back",label:"右ふくらはぎ",x:41,y:83,s:MUSCLE.concat(["むくみ"])},
-{id:"calf_l",view:"back",label:"左ふくらはぎ",x:59,y:83,s:MUSCLE.concat(["むくみ"])}
+{id:"sh_r_b",view:"back",label:"右肩（後ろ）",x:65,y:25,s:JOINT},
+{id:"sh_l_b",view:"back",label:"左肩（後ろ）",x:35,y:25,s:JOINT},
+{id:"ua_r_b",view:"back",label:"右上腕（後ろ）",x:71,y:33,s:MUSCLE},
+{id:"ua_l_b",view:"back",label:"左上腕（後ろ）",x:29,y:33,s:MUSCLE},
+{id:"el_r_b",view:"back",label:"右肘（後ろ）",x:75,y:41,s:JOINT},
+{id:"el_l_b",view:"back",label:"左肘（後ろ）",x:25,y:41,s:JOINT},
+{id:"wr_r_b",view:"back",label:"右手首（後ろ）",x:77,y:51,sm:1,s:JOINT},
+{id:"wr_l_b",view:"back",label:"左手首（後ろ）",x:23,y:51,sm:1,s:JOINT},
+{id:"hand_r_b",view:"back",label:"右手の甲",x:78,y:55,sm:1,s:SKIN.concat(["しびれ"])},
+{id:"hand_l_b",view:"back",label:"左手の甲",x:22,y:55,sm:1,s:SKIN.concat(["しびれ"])},
+{id:"back_u",view:"back",label:"背中（上部）",x:50,y:30,s:MUSCLE},
+{id:"back_l",view:"back",label:"背中（下部）",x:50,y:43,s:MUSCLE},
+{id:"flank_r_b",view:"back",label:"右脇腹（後ろ）",x:64,y:43,s:["痛み","たたくと痛い","張り","重だるい","血尿に気づいた"]},
+{id:"flank_l_b",view:"back",label:"左脇腹（後ろ）",x:36,y:43,s:["痛み","たたくと痛い","張り","重だるい","血尿に気づいた"]},
+{id:"waist_b",view:"back",label:"腰",x:50,y:50,s:["痛み","こり","重だるい","しびれ","動かしにくい"]},
+{id:"but_r",view:"back",label:"右のお尻",x:58,y:57,s:MUSCLE},
+{id:"but_l",view:"back",label:"左のお尻",x:42,y:57,s:MUSCLE},
+{id:"th_r_b",view:"back",label:"右太もも裏",x:58,y:65,s:MUSCLE},
+{id:"th_l_b",view:"back",label:"左太もも裏",x:42,y:65,s:MUSCLE},
+{id:"knee_r_b",view:"back",label:"右膝裏",x:58,y:75,s:JOINT},
+{id:"knee_l_b",view:"back",label:"左膝裏",x:42,y:75,s:JOINT},
+{id:"calf_r",view:"back",label:"右ふくらはぎ",x:58,y:83,s:MUSCLE.concat(["むくみ"])},
+{id:"calf_l",view:"back",label:"左ふくらはぎ",x:42,y:83,s:MUSCLE.concat(["むくみ"])},
+{id:"heel_r_b",view:"back",label:"右かかと",x:58,y:91,sm:1,s:["痛み","ひび割れ","乾燥","かゆみ","腫れ","熱っぽい","しびれ"]},
+{id:"heel_l_b",view:"back",label:"左かかと",x:42,y:91,sm:1,s:["痛み","ひび割れ","乾燥","かゆみ","腫れ","熱っぽい","しびれ"]},
+{id:"sole_r_b",view:"back",label:"右足裏",x:58,y:97,sm:1,s:["痛み","しびれ","ほてり","冷え","たこ・うおのめ","かゆみ","重だるい"]},
+{id:"sole_l_b",view:"back",label:"左足裏",x:42,y:97,sm:1,s:["痛み","しびれ","ほてり","冷え","たこ・うおのめ","かゆみ","重だるい"]}
 ];
 
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
@@ -413,7 +425,7 @@ $("figBack").classList.toggle("hidden",view!=="back");
 $("viewFront").classList.toggle("on",view==="front");
 $("viewBack").classList.toggle("on",view==="back");
 PARTS.filter(function(p){return p.view===view;}).forEach(function(p){
-var b=document.createElement("button");b.type="button";b.className="marker"+(currentPart&&currentPart.id===p.id?" sel":"");
+var b=document.createElement("button");b.type="button";b.className="marker"+(p.sm?" sm":"")+(currentPart&&currentPart.id===p.id?" sel":"");
 b.style.left=p.x+"%";b.style.top=p.y+"%";b.textContent="＋";b.setAttribute("aria-label",p.label);
 b.title=p.label;
 b.addEventListener("click",function(){selectPart(p);});
