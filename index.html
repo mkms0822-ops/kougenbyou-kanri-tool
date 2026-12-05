@@ -101,7 +101,7 @@ details p,details li{font-size:.96em}
 <button type="button" data-font-btn="medium">中</button>
 <button type="button" data-font-btn="large">大</button>
 </div>
-<button class="hbtn" id="copyBtn" type="button">リンクのコピー</button>
+<button class="hbtn" id="copyBtn" type="button" title="https://mkms0822-ops.github.io/kougenbyou-kanri-tool/">リンクのコピー</button>
 <button class="hbtn" id="printBtn" type="button">印刷</button>
 <button class="hbtn" id="installBtn" type="button">ホーム画面に追加</button>
 <button class="hbtn" id="downloadBtn" type="button">HTMLをダウンロード</button>
@@ -114,7 +114,7 @@ details p,details li{font-size:.96em}
 <a id="shareX" href="#" target="_blank" rel="noopener">Xで共有</a>
 <button type="button" id="shareCopyText">記録テキストをコピー</button>
 </div>
-<p class="note">共有されるのは記録のテキストです。このページのアドレスは共有に含まれません。</p>
+<p class="note">共有されるのは記録のテキストです。「リンクのコピー」を押すと https://mkms0822-ops.github.io/kougenbyou-kanri-tool/ がコピーされます。</p>
 </div>
 <div id="installHelp" class="hidden">
 <p class="note" style="margin:10px 0 2px">ホーム画面への追加方法：<br>
@@ -562,7 +562,7 @@ var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed"
 try{document.execCommand("copy");toast(msg);}catch(e){toast("コピーできませんでした");}
 document.body.removeChild(ta);
 }
-$("copyBtn").addEventListener("click",function(){copyText(summaryText(),"記録をコピーしました（このページのアドレスは含まれません）");});
+$("copyBtn").addEventListener("click",function(){copyText("https://mkms0822-ops.github.io/kougenbyou-kanri-tool/","リンクをコピーしました");});
 $("printBtn").addEventListener("click",function(){try{window.print();}catch(e){toast("この表示環境では印刷が使えません");}});
 
 // ホーム画面に追加
