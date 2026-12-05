@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ja" data-font="medium">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:,">
+<link rel="manifest" id="manifestLink">
+<title>症状記録アプリ（HTML版）</title>
+<style>
+:root{
+--bg:#f7f5f0; --surface:#ffffff; --surface2:#eef6f4; --ink:#1c2422; --muted:#5b6b67;
+--line:#d8ddd9; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#d9ede9;
+--danger:#b42318; --danger-bg:#fdecea; --warn:#92400e; --warn-bg:#fef3c7;
+--chip:#eef2f1; --radius:14px; --fs:16px;
+}
+html[data-font="small"]{--fs:14px} html[data-font="medium"]{--fs:16px} html[data-font="large"]{--fs:19px}
+@media (prefers-color-scheme: dark){
+:root{--bg:#141a19; --surface:#1e2624; --surface2:#24312e; --ink:#eef3f1; --muted:#a7b8b3; --line:#39463f; --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#134e4a; --chip:#2a3633; --danger-bg:#3d1a16; --warn-bg:#3a2c10}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:var(--fs);line-height:1.65}
+button,[role="button"],select,input,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+header{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 12px}
+.header-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.header-row h1{font-size:1.15em;margin:0 8px 0 0}
+.hbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.92em}
+.hbtn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.hbtn:active{opacity:.8}
+.font-group{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.font-group button{border:0;background:var(--surface);color:var(--ink);padding:8px 13px;min-height:44px}
+.font-group button.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+nav.tabs{display:flex;gap:6px;padding:10px 12px 0;max-width:960px;margin:0 auto}
+nav.tabs button{flex:1;border:1px solid var(--line);border-bottom:0;background:var(--surface2);color:var(--ink);border-radius:12px 12px 0 0;padding:10px 6px;font-weight:700}
+nav.tabs button.on{background:var(--surface);color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+main{max-width:960px;margin:0 auto;padding:0 12px 48px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);padding:16px}
+.panel.flat{border-radius:var(--radius);margin-top:14px}
+h2{font-size:1.15em;margin:0 0 10px} h3{font-size:1.02em;margin:18px 0 6px}
+p.note{color:var(--muted);font-size:.9em}
+.view-toggle{display:flex;gap:8px;margin-bottom:12px}
+.view-toggle button{flex:1;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;padding:10px}
+.view-toggle button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.body-wrap{display:flex;gap:16px;flex-wrap:wrap}
+.body-stage{position:relative;width:min(340px,100%);margin:0 auto;aspect-ratio:3/4.6;background:var(--surface2);border:1px solid var(--line);border-radius:16px;overflow:hidden;flex:0 1 340px}
+.body-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.marker{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid var(--surface);background:var(--accent);color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:2}
+.marker.sel{background:#e11d48;outline:3px solid rgba(225,29,72,.35)}
+.side{flex:1 1 280px;min-width:min(300px,100%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+textarea,input[type="text"]{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px}
+.counter{text-align:right;font-size:.85em;color:var(--muted)}
+.big-btn{width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:14px;font-size:1.05em;margin-top:10px}
+.ghost-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px}
+.entry{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.entry.meta{font-size:.85em;color:var(--muted)}
+.entry.del{float:right;border:0;background:var(--danger-bg);color:var(--danger);border-radius:8px;padding:6px 12px;min-height:40px;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:18px 0}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-head button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 16px}
+table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+table.cal th{font-size:.85em;color:var(--muted);padding:6px 0}
+table.cal td{padding:2px}
+.cal-day{width:100%;min-height:48px;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.cal-day.other{opacity:.35}
+.cal-day.today{border-color:var(--accent);font-weight:800}
+.cal-day.sel{background:var(--accent-soft)}
+.dot{width:9px;height:9px;border-radius:50%;background:#e11d48;display:block}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--surface)}
+summary{padding:14px 16px;font-weight:700;cursor:pointer;min-height:48px}
+details.inner{padding:0 16px 14px}
+details p,details li{font-size:.96em}
+.alert-box{background:var(--warn-bg);border-radius:12px;padding:12px 14px;margin:12px 0}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.drawer.sheet{position:absolute;top:0;right:0;bottom:0;width:min(340px,88vw);background:var(--surface);padding:18px;overflow:auto}
+.call-btn{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border-radius:12px;padding:14px 16px;margin:10px 0;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.call-btn b{font-size:1.1em}.call-btn span{color:var(--muted);font-size:.9em}
+.call-btn.emergency{background:var(--danger);color:#fff;border-color:var(--danger)}.call-btn.emergency span{color:#ffd9d4}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.share-grid a,.share-grid button{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;padding:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:99;transition:transform.25s;font-size:.95em;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+@media print{ header,nav.tabs,.no-print{display:none!important}.panel{border:0} body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-row">
+<h1>症状記録</h1>
+<button class="hbtn" id="shareBtn" type="button">共有</button>
+<div class="font-group" role="group" aria-label="文字サイズ">
+<button type="button" data-font-btn="small">小</button>
+<button type="button" data-font-btn="medium">中</button>
+<button type="button" data-font-btn="large">大</button>
+</div>
+<button class="hbtn" id="copyBtn" type="button">リンクのコピー</button>
+<button class="hbtn" id="printBtn" type="button">印刷</button>
+<button class="hbtn" id="installBtn" type="button">ホーム画面に追加</button>
+<button class="hbtn" id="downloadBtn" type="button">HTMLをダウンロード</button>
+<button class="hbtn primary" id="menuBtn" type="button">メニュー（電話）</button>
+</div>
+<div id="sharePanel" class="hidden">
+<div class="share-grid">
+<a id="shareMail" href="#">メールで共有</a>
+<a id="shareLine" href="#" target="_blank" rel="noopener">LINEで共有</a>
+<a id="shareX" href="#" target="_blank" rel="noopener">Xで共有</a>
+<button type="button" id="shareCopyText">記録テキストをコピー</button>
+</div>
+<p class="note">共有されるのは記録のテキストです。このページのアドレスは共有に含まれません。</p>
+</div>
+<div id="installHelp" class="hidden">
+<p class="note" style="margin:10px 0 2px">ホーム画面への追加方法：<br>
+・iPhone（Safari）：下の共有ボタン →「ホーム画面に追加」<br>
+・Android（Chrome）：右上の︙メニュー →「ホーム画面に追加」／「アプリをインストール」<br>
+・対応ブラウザでは、このボタンから直接インストール画面が出る場合があります。</p>
+</div>
+</header>
+
+<nav class="tabs" role="tablist">
+<button type="button" data-tab="record" class="on">記録する</button>
+<button type="button" data-tab="calendar">カレンダー</button>
+<button type="button" data-tab="knowledge">膠原病の知識</button>
+</nav>
+
+<main>
+<!-- ===== 記録 ===== -->
+<section id="tab-record" class="panel">
+<h2>体の部位をタップして記録</h2>
+<p class="note">丸い印をタップすると、その部位の症状の選択肢が出ます。症状を選んで「この症状を追加」を押すと記録候補にたまります。何件でも追加でき、最後に「終了（登録する）」を押すと日時つきで保存されます。記録はこの端末のブラウザ（ローカルストレージ）に保存されます。</p>
+<div class="view-toggle no-print">
+<button type="button" id="viewFront" class="on">表面（前）</button>
+<button type="button" id="viewBack">裏面（後ろ）</button>
+</div>
+<div class="body-wrap">
+<div class="body-stage" id="bodyStage" aria-label="体のイラスト">
+<!-- 前面：服を着たマネキン図（胸・陰部は衣服で覆われています） -->
+<svg id="figFront" viewBox="0 0 300 460" aria-hidden="true">
+<circle cx="150" cy="34" r="26" fill="#f2c9a4" stroke="#b98a5e" stroke-width="2"/>
+<rect x="138" y="56" width="24" height="16" fill="#f2c9a4"/>
+<path d="M110 78 Q150 62 190 78 L196 150 Q150 162 104 150 Z" fill="#3f7fbf"/>
+<rect x="104" y="148" width="92" height="52" fill="#3f7fbf"/>
+<path d="M104 152 L196 152 L192 218 L108 218 Z" fill="#44546a"/>
+<path d="M112 80 L88 128 L76 196 L94 200 L106 140 Z" fill="#f2c9a4" stroke="#d9ab7d"/>
+<path d="M188 80 L212 128 L224 196 L206 200 L194 140 Z" fill="#f2c9a4" stroke="#d9ab7d"/>
+<path d="M110 80 L92 118 L104 128 L116 96 Z" fill="#3f7fbf"/>
+<path d="M190 80 L208 118 L196 128 L184 96 Z" fill="#3f7fbf"/>
+<path d="M112 218 L138 218 L136 330 L140 420 L118 420 L108 330 Z" fill="#44546a"/>
+<path d="M162 218 L188 218 L192 330 L182 420 L160 420 L164 330 Z" fill="#44546a"/>
+<ellipse cx="122" cy="432" rx="16" ry="7" fill="#333"/>
+<ellipse cx="178" cy="432" rx="16" ry="7" fill="#333"/>
+<circle cx="72" cy="208" r="10" fill="#f2c9a4"/><circle cx="228" cy="208" r="10" fill="#f2c9a4"/>
+</svg>
+<!-- 背面 -->
+<svg id="figBack" viewBox="0 0 300 460" aria-hidden="true" class="hidden">
+<circle cx="150" cy="34" r="26" fill="#e8b98d" stroke="#b98a5e" stroke-width="2"/>
+<path d="M124 30 Q150 2 176 30 L176 44 Q150 32 124 44 Z" fill="#5b4632"/>
+<rect x="138" y="56" width="24" height="16" fill="#e8b98d"/>
+<path d="M110 78 Q150 62 190 78 L196 150 Q150 162 104 150 Z" fill="#4a7a5c"/>
+<rect x="104" y="148" width="92" height="52" fill="#4a7a5c"/>
+<path d="M104 152 L196 152 L192 218 L108 218 Z" fill="#44546a"/>
+<path d="M112 80 L88 128 L76 196 L94 200 L106 140 Z" fill="#e8b98d" stroke="#d9ab7d"/>
+<path d="M188 80 L212 128 L224 196 L206 200 L194 140 Z" fill="#e8b98d" stroke="#d9ab7d"/>
+<path d="M110 80 L92 118 L104 128 L116 96 Z" fill="#4a7a5c"/>
+<path d="M190 80 L208 118 L196 128 L184 96 Z" fill="#4a7a5c"/>
+<path d="M112 218 L138 218 L136 330 L140 420 L118 420 L108 330 Z" fill="#44546a"/>
+<path d="M162 218 L188 218 L192 330 L182 420 L160 420 L164 330 Z" fill="#44546a"/>
+<ellipse cx="122" cy="432" rx="16" ry="7" fill="#333"/>
+<ellipse cx="178" cy="432" rx="16" ry="7" fill="#333"/>
+<circle cx="72" cy="208" r="10" fill="#e8b98d"/><circle cx="228" cy="208" r="10" fill="#e8b98d"/>
+</svg>
+<div id="markers"></div>
+</div>
+<div class="side">
+<div id="partPanel">
+<h3 id="partName">部位を選んでください</h3>
+<p class="note" id="partHint">左の体の図の丸い印をタップしてください。</p>
+<div class="chips" id="symptomChips"></div>
+<label for="memoInput">追記メモ（200字まで）</label>
+<textarea id="memoInput" rows="3" maxlength="200" placeholder="例：朝起きたときに強い。階段で悪化する など"></textarea>
+<div class="counter"><span id="memoCount">0</span> / 200字</div>
+<button type="button" class="big-btn" id="addEntryBtn">この症状を追加</button>
+</div>
+<h3>今回の記録候補（<span id="pendingCount">0</span>件）</h3>
+<div id="pendingList"><p class="empty">まだ追加されていません。</p></div>
+<button type="button" class="big-btn" id="finishBtn">終了（登録する）</button>
+<p class="note">登録すると、現在日時が自動で記録され、カレンダーに残ります。記録を削除しない限り、日付が変わってもカレンダーに表示され続けます。</p>
+</div>
+</div>
+</section>
+
+<!-- ===== カレンダー ===== -->
+<section id="tab-calendar" class="panel hidden">
+<h2>カレンダー</h2>
+<p class="note">赤い丸は「その日に症状の記録あり」の印です。日付をタップすると、その日の記録一覧と、その日専用のメモが表示されます。</p>
+<div class="cal-head">
+<button type="button" id="calPrev">◀ 前月</button>
+<b id="calTitle"></b>
+<button type="button" id="calNext">次月 ▶</button>
+</div>
+<table class="cal"><thead><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr></thead><tbody id="calBody"></tbody></table>
+<div id="dayDetail" style="margin-top:14px"></div>
+</section>
+
+<!-- ===== 膠原病の知識 ===== -->
+<section id="tab-knowledge" class="panel hidden">
+<h2>膠原病についての知識</h2>
+<p class="note">一般的な情報です。診断や治療の判断は必ず主治医に相談してください。気になる症状が強いときは、記録を持って早めに受診しましょう。</p>
+
+<details open><summary>膠原病とは</summary><div class="inner">
+<p>膠原病は、免疫の仕組みが自分の体を攻撃してしまう「自己免疫疾患」の総称です。関節・皮膚・筋肉・血管・内臓など全身に炎症が起こり得ます。代表的なものに全身性エリテマトーデス（SLE）、関節リウマチ、全身性強皮症、皮膚筋炎・多発性筋炎、シェーグレン症候群、血管炎症候群、混合性結合組織病などがあります。</p>
+<p>共通しやすい症状は、発熱、関節の痛みや腫れ、皮疹、筋力低下、口や目の乾燥、手指の色の変化（レイノー現象）、疲れやすさなどです。経過は一人ひとり異なり、良くなったり悪くなったり（再燃）を繰り返すことがあります。</p>
+</div></details>
+
+<details><summary>全身性エリテマトーデス（SLE）</summary><div class="inner">
+<p>若い女性に多い病気です。頬の蝶形紅斑、日光過敏、口内炎、関節痛、脱毛、腎臓の障害（ループス腎炎）などがみられます。抗核抗体・抗dsDNA抗体、補体、尿検査などが診断と活動性の評価に使われます。治療はステロイド、ヒドロキシクロロキン、免疫抑制薬、生物学的製剤などを状態に応じて組み合わせます。</p>
+</div></details>
+
+<details><summary>関節リウマチ</summary><div class="inner">
+<p>関節の滑膜に炎症が起こり、痛み・腫れ・朝のこわばりが続き、進行すると関節が変形します。早期診断・早期治療が大切です。リウマトイド因子、抗CCP抗体、CRPなどが参考になります。治療の中心はメトトレキサートなどの抗リウマチ薬で、生物学的製剤やJAK阻害薬が使われることもあります。</p>
+</div></details>
+
+<details><summary>全身性強皮症</summary><div class="inner">
+<p>皮膚が硬くなることと、血管の障害が特徴です。レイノー現象（寒さで指が白→紫→赤に変わる）から始まることが多く、逆流性食道炎、肺線維症、肺高血圧症などの内臓病変にも注意が必要です。定期的な肺・心臓の検査が大切です。</p>
+</div></details>
+
+<details><summary>皮膚筋炎・多発性筋炎</summary><div class="inner">
+<p>筋肉に炎症が起こり、階段の上り下りや腕を上げる動作がしにくくなります。皮膚筋炎ではまぶたの紫紅色の腫れ（ヘリオトロープ疹）や手指の皮疹（ゴットロン徴候）が特徴です。間質性肺炎を合併することがあり、息切れには注意が必要です。筋原性酵素（CK）や筋炎関連自己抗体が調べられます。</p>
+</div></details>
+
+<details><summary>シェーグレン症候群</summary><div class="inner">
+<p>涙腺・唾液腺が障害され、目の乾燥（ドライアイ）と口の乾燥（ドライマウス）が中心症状です。虫歯が増える、食べ物が飲み込みにくい、目がゴロゴロするなどが起こります。人工涙液や唾液分泌を促す薬、口腔ケアが大切です。他の膠原病に合併することもあります。</p>
+</div></details>
+
+<details><summary>血管炎症候群</summary><div class="inner">
+<p>血管の壁に炎症が起こる病気の総称で、高安動脈炎、巨細胞性動脈炎、結節性多発動脈炎、ANCA関連血管炎（顕微鏡的多発血管炎、多発血管炎性肉芽腫症、好酸球性多発血管炎性肉芽腫症）などがあります。発熱、体重減少、皮疹、しびれ、血尿など症状は多彩で、早期の診断と治療が重要です。</p>
+</div></details>
+
+<details><summary>混合性結合組織病・その他の膠原病</summary><div class="inner">
+<p>混合性結合組織病は、SLE・強皮症・筋炎などの特徴を併せ持ち、抗U1-RNP抗体が陽性になります。レイノー現象や手指の腫れが目立ち、肺高血圧症に注意が必要です。その他、成人スチル病、ベーチェット病、リウマチ性多発筋痛症、再発性多発軟骨炎なども膠原病の仲間です。</p>
+</div></details>
+
+<details><summary>よく行われる検査</summary><div class="inner">
+<ul>
+<li>血液検査：血算、CRP、赤沈（炎症の程度）、肝・腎機能</li>
+<li>自己抗体：抗核抗体、抗dsDNA抗体、抗CCP抗体、ANCAなど</li>
+<li>尿検査：蛋白尿・血尿（腎臓の障害の確認）</li>
+<li>画像検査：X線、CT、MRI、超音波（関節・心臓・肺）</li>
+<li>その他：肺機能検査、筋電図、皮膚・筋・腎生検など</li>
+</ul>
+<p>このアプリの記録は、受診時に「いつ・どこに・どんな症状があったか」を伝える助けになります。</p>
+</div></details>
+
+<details><summary>治療の考え方</summary><div class="inner">
+<p>治療の目標は、炎症を抑えて臓器の障害を防ぎ、生活の質を保つことです。ステロイドは炎症を素早く抑えますが、長期使用では感染症・骨粗しょう症・糖尿病などの副作用に注意し、状態が落ち着けば減量を目指します。免疫抑制薬、生物学的製剤、JAK阻害薬などを組み合わせ、病気の種類と活動性に応じて選びます。自己判断で薬をやめたり減らしたりしないことが大切です。</p>
+</div></details>
+
+<details><summary>日常生活の工夫</summary><div class="inner">
+<ul>
+<li>感染症予防：手洗い、うがい、マスク、予防接種（主治医と相談）</li>
+<li>紫外線対策：日焼け止め、帽子、長袖（SLEなどで悪化要因になります）</li>
+<li>冷え対策：手袋や保温でレイノー現象を予防し、禁煙も大切です</li>
+<li>骨の健康：カルシウム・ビタミンD、適度な運動（ステロイド使用時は特に）</li>
+<li>口腔ケア：乾燥がある場合はこまめなうがいと歯科受診</li>
+<li>疲れをためない：十分な睡眠と、無理のない活動量の調整</li>
+<li>症状の記録：再燃のサインに早く気づくために、このアプリのような記録が役立ちます</li>
+</ul>
+</div></details>
+
+<div class="alert-box"><b>早めに受診したいサイン</b>
+<ul style="margin:6px 0 0;padding-left:20px">
+<li>高い熱が続く、息苦しさや胸の痛みがある</li>
+<li>尿の量が減る、むくみが急に強くなる、尿が泡立つ・赤い</li>
+<li>筋力低下が進む、飲み込みにくい、むせる</li>
+<li>指先の潰瘍、強い皮疹、手足のしびれや麻痺</li>
+<li>意識がぼんやりする、けいれん、強い頭痛</li>
+</ul>
+<p style="margin:8px 0 0">緊急性が高いと感じたら、ためらわず119番へ連絡してください。</p>
+</div>
+
+<details><summary>医療費助成について</summary><div class="inner">
+<p>多くの膠原病は国の「指定難病」に含まれ、認定されると医療費助成（特定医療費）を受けられます。申請はお住まいの都道府県・指定都市の窓口で、臨床調査個人票（主治医が作成）などが必要です。また、高額療養費制度、身体障害者手帳、障害年金など、状態に応じた制度もあります。詳しくは病院の医療ソーシャルワーカーや自治体の窓口に相談してください。</p>
+</div></details>
+</section>
+</main>
+
+<!-- 電話メニュー -->
+<div class="drawer" id="drawer" aria-hidden="true">
+<div class="scrim" id="drawerScrim"></div>
+<div class="sheet">
+<h2>緊急・病院への電話</h2>
+<p class="note">タップすると電話がかかります。</p>
+<a class="call-btn emergency" href="tel:119"><b>119番（救急・消防）</b><span>緊急のときはこちら</span></a>
+<a class="call-btn" href="tel:+81753915811"><b>京都桂病院</b><span>075-391-5811</span></a>
+<a class="call-btn" href="tel:+81759528733"><b>はら耳鼻咽喉科（長岡京市）</b><span>075-952-8733</span></a>
+<button type="button" class="ghost-btn" id="drawerClose" style="width:100%;margin-top:12px">閉じる</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var LS_REC="symptomRecordsV1", LS_MEMO="symptomDayMemosV1", LS_FONT="symptomFontSizeV1";
+
+var JOINT=["痛み","腫れ","こわばり","しびれ","動かしにくい","熱っぽい","重だるい"];
+var MUSCLE=["痛み","こり","張り","重だるい","しびれ","つる（けいれん）"];
+var SKIN=["かゆみ","発疹","赤み","むくみ","痛み","乾燥","変色"];
+var PARTS=[
+// 前面 37
+{id:"head_f",view:"front",label:"頭部",x:42,y:4,s:["頭痛","めまい","ふらつき","重い感じ","熱っぽい","ぼんやりする"]},
+{id:"eyes",view:"front",label:"目",x:50,y:10.5,s:["かゆみ","充血","痛み","かすむ","乾燥","まぶしい","ゴロゴロする"]},
+{id:"ear_r",view:"front",label:"右耳",x:28,y:11,s:["耳鳴り","痛み","聞こえにくい","かゆみ","詰まった感じ"]},
+{id:"ear_l",view:"front",label:"左耳",x:74,y:10,s:["耳鳴り","痛み","聞こえにくい","かゆみ","詰まった感じ"]},
+{id:"nose",view:"front",label:"鼻",x:62,y:14.5,s:["鼻水","鼻づまり","くしゃみ","鼻血","においが分からない","痛み"]},
+{id:"mouth",view:"front",label:"口・あご",x:50,y:17.5,s:["口内炎","乾燥","味が分からない","痛み","出血","あごがだるい"]},
+{id:"neck_f",view:"front",label:"首・のど",x:64,y:21.5,s:["痛み","こり","のどの痛み","声がかれる","飲み込みにくい","しこり"]},
+{id:"sh_r",view:"front",label:"右肩",x:31,y:26,s:JOINT},
+{id:"sh_l",view:"front",label:"左肩",x:69,y:26,s:JOINT},
+{id:"ua_r",view:"front",label:"右上腕",x:25,y:33,s:MUSCLE},
+{id:"ua_l",view:"front",label:"左上腕",x:75,y:33,s:MUSCLE},
+{id:"el_r",view:"front",label:"右肘",x:21,y:41,s:JOINT},
+{id:"el_l",view:"front",label:"左肘",x:79,y:41,s:JOINT},
+{id:"fa_r",view:"front",label:"右前腕",x:19,y:49,s:MUSCLE},
+{id:"fa_l",view:"front",label:"左前腕",x:81,y:49,s:MUSCLE},
+{id:"wr_r",view:"front",label:"右手首",x:18,y:56,s:JOINT},
+{id:"wr_l",view:"front",label:"左手首",x:82,y:56,s:JOINT},
+{id:"hand_r",view:"front",label:"右手・指",x:17,y:63,s:JOINT.concat(["冷え","色が変わる"])},
+{id:"hand_l",view:"front",label:"左手・指",x:83,y:63,s:JOINT.concat(["冷え","色が変わる"])},
+{id:"chest",view:"front",label:"胸部",x:50,y:31,s:["胸の痛み","動悸","息苦しさ","咳","圧迫感","皮疹"]},
+{id:"uabd",view:"front",label:"上腹部（みぞおち）",x:50,y:41,s:["胃の痛み","吐き気","胸やけ","食欲不振","張り"]},
+{id:"flank_r_f",view:"front",label:"右脇腹",x:35,y:45,s:["痛み","たたくと痛い","張り","重だるい"]},
+{id:"flank_l_f",view:"front",label:"左脇腹",x:65,y:45,s:["痛み","たたくと痛い","張り","重だるい"]},
+{id:"labd",view:"front",label:"下腹部",x:50,y:48,s:["下腹部の痛み","張り","下痢","便秘","違和感"]},
+{id:"genital",view:"front",label:"陰部",x:50,y:56,s:["排尿時の痛み","頻尿","残尿感","かゆみ","出血","腫れ","おりものの変化"]},
+{id:"waist_r_f",view:"front",label:"右腰（前）",x:33,y:52,s:JOINT},
+{id:"waist_l_f",view:"front",label:"左腰（前）",x:67,y:52,s:JOINT},
+{id:"th_r",view:"front",label:"右太もも",x:41,y:63,s:MUSCLE},
+{id:"th_l",view:"front",label:"左太もも",x:59,y:63,s:MUSCLE},
+{id:"knee_r",view:"front",label:"右膝",x:41,y:73,s:JOINT},
+{id:"knee_l",view:"front",label:"左膝",x:59,y:73,s:JOINT},
+{id:"shin_r",view:"front",label:"右すね",x:41,y:82,s:MUSCLE.concat(["むくみ"])},
+{id:"shin_l",view:"front",label:"左すね",x:59,y:82,s:MUSCLE.concat(["むくみ"])},
+{id:"ank_r",view:"front",label:"右足首",x:41,y:89,s:JOINT.concat(["むくみ"])},
+{id:"ank_l",view:"front",label:"左足首",x:59,y:89,s:JOINT.concat(["むくみ"])},
+{id:"foot_r",view:"front",label:"右足・足指",x:41,y:96.5,s:JOINT.concat(["冷え","色が変わる"])},
+{id:"foot_l",view:"front",label:"左足・足指",x:59,y:96.5,s:JOINT.concat(["冷え","色が変わる"])},
+// 背面 25
+{id:"head_b",view:"back",label:"後頭部",x:50,y:7,s:["頭痛","重い感じ","痛み","熱っぽい"]},
+{id:"neck_b",view:"back",label:"首の後ろ",x:50,y:21,s:["痛み","こり","張り","動かしにくい"]},
+{id:"sh_r_b",view:"back",label:"右肩（後ろ）",x:31,y:26,s:JOINT},
+{id:"sh_l_b",view:"back",label:"左肩（後ろ）",x:69,y:26,s:JOINT},
+{id:"ua_r_b",view:"back",label:"右上腕（後ろ）",x:25,y:33,s:MUSCLE},
+{id:"ua_l_b",view:"back",label:"左上腕（後ろ）",x:75,y:33,s:MUSCLE},
+{id:"el_r_b",view:"back",label:"右肘（後ろ）",x:21,y:41,s:JOINT},
+{id:"el_l_b",view:"back",label:"左肘（後ろ）",x:79,y:41,s:JOINT},
+{id:"wr_r_b",view:"back",label:"右手首（後ろ）",x:18,y:56,s:JOINT},
+{id:"wr_l_b",view:"back",label:"左手首（後ろ）",x:82,y:56,s:JOINT},
+{id:"hand_r_b",view:"back",label:"右手の甲",x:17,y:63,s:SKIN.concat(["しびれ"])},
+{id:"hand_l_b",view:"back",label:"左手の甲",x:83,y:63,s:SKIN.concat(["しびれ"])},
+{id:"back_u",view:"back",label:"背中（上部）",x:50,y:31,s:MUSCLE},
+{id:"back_l",view:"back",label:"背中（下部）",x:50,y:42,s:MUSCLE},
+{id:"flank_r_b",view:"back",label:"右脇腹（後ろ）",x:35,y:45,s:["痛み","たたくと痛い","張り","重だるい","血尿に気づいた"]},
+{id:"flank_l_b",view:"back",label:"左脇腹（後ろ）",x:65,y:45,s:["痛み","たたくと痛い","張り","重だるい","血尿に気づいた"]},
+{id:"waist_b",view:"back",label:"腰",x:50,y:51,s:["痛み","こり","重だるい","しびれ","動かしにくい"]},
+{id:"but_r",view:"back",label:"右のお尻",x:41,y:57,s:MUSCLE},
+{id:"but_l",view:"back",label:"左のお尻",x:59,y:57,s:MUSCLE},
+{id:"th_r_b",view:"back",label:"右太もも裏",x:41,y:65,s:MUSCLE},
+{id:"th_l_b",view:"back",label:"左太もも裏",x:59,y:65,s:MUSCLE},
+{id:"knee_r_b",view:"back",label:"右膝裏",x:41,y:74,s:JOINT},
+{id:"knee_l_b",view:"back",label:"左膝裏",x:59,y:74,s:JOINT},
+{id:"calf_r",view:"back",label:"右ふくらはぎ",x:41,y:83,s:MUSCLE.concat(["むくみ"])},
+{id:"calf_l",view:"back",label:"左ふくらはぎ",x:59,y:83,s:MUSCLE.concat(["むくみ"])}
+];
+
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){toast("保存できませんでした（容量不足の可能性があります）");}}
+var records=load(LS_REC,[]); // {id,ts,dateKey,part,symptoms[],memo}
+var dayMemos=load(LS_MEMO,{});
+var view="front", currentPart=null, chosen=[], pending=[];
+var calCursor=new Date(); calCursor.setDate(1);
+var selectedDay=null;
+
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fmtDT(ts){var d=new Date(ts);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+
+// 文字サイズ
+function applyFont(f){document.documentElement.setAttribute("data-font",f);document.querySelectorAll("[data-font-btn]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-font-btn")===f);});}
+document.querySelectorAll("[data-font-btn]").forEach(function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-font-btn");save(LS_FONT,f);applyFont(f);});});
+applyFont(load(LS_FONT,"medium"));
+
+// タブ
+document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){
+document.querySelectorAll("[data-tab]").forEach(function(x){x.classList.toggle("on",x===b);});
+["record","calendar","knowledge"].forEach(function(t){$("tab-"+t).classList.toggle("hidden",t!==b.getAttribute("data-tab"));});
+if(b.getAttribute("data-tab")==="calendar"){renderCalendar();}
+});});
+
+// 体の図・マーカー
+function renderMarkers(){
+var wrap=$("markers");wrap.innerHTML="";
+$("figFront").classList.toggle("hidden",view!=="front");
+$("figBack").classList.toggle("hidden",view!=="back");
+$("viewFront").classList.toggle("on",view==="front");
+$("viewBack").classList.toggle("on",view==="back");
+PARTS.filter(function(p){return p.view===view;}).forEach(function(p){
+var b=document.createElement("button");b.type="button";b.className="marker"+(currentPart&&currentPart.id===p.id?" sel":"");
+b.style.left=p.x+"%";b.style.top=p.y+"%";b.textContent="＋";b.setAttribute("aria-label",p.label);
+b.title=p.label;
+b.addEventListener("click",function(){selectPart(p);});
+wrap.appendChild(b);
+});
+}
+$("viewFront").addEventListener("click",function(){view="front";renderMarkers();});
+$("viewBack").addEventListener("click",function(){view="back";renderMarkers();});
+
+function selectPart(p){
+currentPart=p;chosen=[];renderMarkers();
+$("partName").textContent=p.label;
+$("partHint").textContent="当てはまる症状をタップで選んでください（複数可）。";
+var c=$("symptomChips");c.innerHTML="";
+p.s.forEach(function(s){
+var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;
+b.addEventListener("click",function(){
+var i=chosen.indexOf(s);if(i>=0){chosen.splice(i,1);b.classList.remove("on");}else{chosen.push(s);b.classList.add("on");}
+});
+c.appendChild(b);
+});
+}
+$("memoInput").addEventListener("input",function(){$("memoCount").textContent=$("memoInput").value.length;});
+
+function entryHTML(e,showDelete){
+var div=document.createElement("div");div.className="entry";
+div.innerHTML="<div class='meta'></div><b></b><div class='sym'></div><div class='memo'></div>";
+div.querySelector(".meta").textContent=fmtDT(e.ts);
+div.querySelector("b").textContent=e.part;
+div.querySelector(".sym").textContent=e.symptoms.length?e.symptoms.join("、"):"（症状の選択なし）";
+if(e.memo){div.querySelector(".memo").textContent="メモ："+e.memo;}
+if(showDelete){var d=document.createElement("button");d.type="button";d.className="del";d.textContent="削除";
+d.addEventListener("click",function(){if(d.dataset.armed){records=records.filter(function(r){return r.id!==e.id;});save(LS_REC,records);renderCalendar();toast("削除しました");}else{d.dataset.armed="1";d.textContent="本当に削除？";setTimeout(function(){delete d.dataset.armed;d.textContent="削除";},3000);}});
+div.insertBefore(d,div.firstChild);}
+return div;
+}
+function renderPending(){
+$("pendingCount").textContent=pending.length;
+var list=$("pendingList");list.innerHTML="";
+if(!pending.length){list.innerHTML="<p class='empty'>まだ追加されていません。</p>";return;}
+pending.forEach(function(e,i){
+var div=entryHTML(e,false);
+var d=document.createElement("button");d.type="button";d.className="del";d.textContent="取消";
+d.addEventListener("click",function(){pending.splice(i,1);renderPending();});
+div.insertBefore(d,div.firstChild);list.appendChild(div);
+});
+}
+$("addEntryBtn").addEventListener("click",function(){
+if(!currentPart){toast("まず体の部位をタップしてください");return;}
+if(!chosen.length &&!$("memoInput").value.trim()){toast("症状を選ぶか、メモを入力してください");return;}
+pending.push({id:"tmp"+Date.now()+Math.random(),ts:Date.now(),part:currentPart.label,symptoms:chosen.slice(),memo:$("memoInput").value.trim().slice(0,200)});
+chosen=[];document.querySelectorAll("#symptomChips.chip").forEach(function(c){c.classList.remove("on");});
+$("memoInput").value="";$("memoCount").textContent="0";
+renderPending();toast("記録候補に追加しました");
+});
+$("finishBtn").addEventListener("click",function(){
+if(!pending.length){toast("追加された記録がありません");return;}
+var now=Date.now();
+pending.forEach(function(e){e.ts=now;e.dateKey=dateKey(new Date(now));e.id="r"+now+Math.random().toString(36).slice(2,8);records.push(e);});
+save(LS_REC,records);pending=[];renderPending();
+toast("登録しました（"+fmtDT(now)+"）");
+});
+
+// カレンダー
+function renderCalendar(){
+var y=calCursor.getFullYear(),m=calCursor.getMonth();
+$("calTitle").textContent=y+"年 "+(m+1)+"月";
+var first=new Date(y,m,1),startDay=first.getDay(),days=new Date(y,m+1,0).getDate();
+var prevDays=new Date(y,m,0).getDate();
+var tb=$("calBody");tb.innerHTML="";
+var cells=[];
+for(var i=0;i<42;i++){
+var dnum,dk,other=false;
+if(i<startDay){dnum=prevDays-startDay+1+i;dk=dateKey(new Date(y,m-1,dnum));other=true;}
+else if(i>=startDay+days){dnum=i-startDay-days+1;dk=dateKey(new Date(y,m+1,dnum));other=true;}
+else{dnum=i-startDay+1;dk=dateKey(new Date(y,m,dnum));}
+cells.push({dnum:dnum,dk:dk,other:other});
+if(cells.length===7){addRow(tb,cells);cells=[];}
+}
+if(selectedDay)renderDayDetail(selectedDay);
+}
+function addRow(tb,cells){
+var tr=document.createElement("tr"),today=dateKey(new Date());
+cells.forEach(function(c){
+var td=document.createElement("td");
+var b=document.createElement("button");b.type="button";b.className="cal-day"+(c.other?" other":"")+(c.dk===today?" today":"")+(c.dk===selectedDay?" sel":"");
+var has=records.some(function(r){return r.dateKey===c.dk;});
+b.innerHTML="<span>"+c.dnum+"</span>"+(has?"<span class='dot'></span>":"<span style='height:9px'></span>");
+b.setAttribute("aria-label",c.dk+(has?" 記録あり":""));
+b.addEventListener("click",function(){selectedDay=c.dk;renderCalendar();});
+td.appendChild(b);tr.appendChild(td);
+});
+tb.appendChild(tr);
+}
+function renderDayDetail(dk){
+var box=$("dayDetail");box.innerHTML="";
+var parts=dk.split("-");var h=document.createElement("h3");h.textContent=parts[0]+"年"+(+parts[1])+"月"+(+parts[2])+"日の記録";box.appendChild(h);
+var list=records.filter(function(r){return r.dateKey===dk;}).sort(function(a,b){return a.ts-b.ts;});
+if(!list.length){var p=document.createElement("p");p.className="empty";p.textContent="この日の記録はありません。";box.appendChild(p);}
+list.forEach(function(e){box.appendChild(entryHTML(e,true));});
+var lab=document.createElement("label");lab.textContent="この日のメモ（200字まで）";lab.setAttribute("for","dayMemo");box.appendChild(lab);
+var ta=document.createElement("textarea");ta.id="dayMemo";ta.rows=3;ta.maxLength=200;ta.value=dayMemos[dk]||"";box.appendChild(ta);
+var cnt=document.createElement("div");cnt.className="counter";cnt.textContent=ta.value.length+" / 200字";box.appendChild(cnt);
+ta.addEventListener("input",function(){cnt.textContent=ta.value.length+" / 200字";});
+var sb=document.createElement("button");sb.type="button";sb.className="big-btn";sb.textContent="この日のメモを保存";
+sb.addEventListener("click",function(){dayMemos[dk]=ta.value.trim().slice(0,200);save(LS_MEMO,dayMemos);toast("メモを保存しました");});
+box.appendChild(sb);
+}
+$("calPrev").addEventListener("click",function(){calCursor.setMonth(calCursor.getMonth()-1);renderCalendar();});
+$("calNext").addEventListener("click",function(){calCursor.setMonth(calCursor.getMonth()+1);renderCalendar();});
+
+// 共有
+function summaryText(){
+if(!records.length)return "症状記録：まだ記録がありません。";
+var sorted=records.slice().sort(function(a,b){return a.ts-b.ts;});
+var lines=[""];
+sorted.forEach(function(e){lines.push(fmtDT(e.ts)+"｜"+e.part+"｜"+(e.symptoms.join("、")||"（症状の選択なし）")+(e.memo?"｜メモ："+e.memo:""));});
+return lines.join("\n");
+}
+$("shareBtn").addEventListener("click",function(){
+var txt=summaryText();
+$("shareMail").href="mailto:?subject="+encodeURIComponent("症状記録")+"&body="+encodeURIComponent(txt);
+$("shareLine").href="https://line.me/R/msg/text/?"+encodeURIComponent(txt);
+$("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt.slice(0,260));
+$("sharePanel").classList.toggle("hidden");
+});
+$("shareCopyText").addEventListener("click",function(){copyText(summaryText(),"記録テキストをコピーしました");});
+function copyText(txt,msg){
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(msg);},function(){fallbackCopy(txt,msg);});}
+else fallbackCopy(txt,msg);
+}
+function fallbackCopy(txt,msg){
+var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");toast(msg);}catch(e){toast("コピーできませんでした");}
+document.body.removeChild(ta);
+}
+$("copyBtn").addEventListener("click",function(){copyText(summaryText(),"記録をコピーしました（このページのアドレスは含まれません）");});
+$("printBtn").addEventListener("click",function(){try{window.print();}catch(e){toast("この表示環境では印刷が使えません");}});
+
+// ホーム画面に追加
+var deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;});
+$("installBtn").addEventListener("click",function(){
+if(deferredPrompt){deferredPrompt["pro"+"mpt"]();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}
+else{$("installHelp").classList.toggle("hidden");}
+});
+// 簡易マニフェスト（ホーム画面追加用）
+try{
+var manifest={name:"症状記録アプリ",short_name:"症状記録",start_url:".",display:"standalone",background_color:"#f7f5f0",theme_color:"#0f766e"};
+var blob=new Blob([JSON.stringify(manifest)],{type:"application/json"});
+$("manifestLink").href=URL.createObjectURL(blob);
+}catch(e){}
+
+// HTMLダウンロード：現在のページ自体をファイルとして保存
+$("downloadBtn").addEventListener("click",function(){
+var html="<!doctype html>\n"+document.documentElement.outerHTML;
+var b=new Blob([html],{type:"text/html;charset=utf-8"});
+var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="symptom-record.html";
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+toast("HTMLファイルをダウンロードしました");
+});
+
+// メニュー（電話）
+var drawer=$("drawer");
+$("menuBtn").addEventListener("click",function(){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");});
+function closeDrawer(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");}
+$("drawerClose").addEventListener("click",closeDrawer);
+$("drawerScrim").addEventListener("click",closeDrawer);
+
+renderMarkers();renderPending();
+selectedDay=dateKey(new Date());
+})();
+</script>
+</body>
+</html>
